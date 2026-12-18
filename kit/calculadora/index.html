@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora · Olhos na estrada · INEMA.CLUB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c10;--card:#16161e;--line:#272730;--txt:#e9e9ee;--mut:#9a9aa6;--amb:#FACC15;--sky:#38bdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font:800 clamp(1.6rem,5vw,2.2rem)/1.15 Sora,sans-serif;margin:.2em 0}
+h1 span{color:var(--amb)}p{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:600;margin-top:12px}
+.row{display:flex;gap:12px;align-items:center}
+input[type=range]{flex:1;accent-color:var(--amb)}
+output{font:700 1.1rem Sora,sans-serif;min-width:90px;text-align:right}
+.big{font:800 clamp(2.2rem,9vw,3.4rem)/1 Sora,sans-serif;color:var(--amb);margin:8px 0}
+.nota{font-size:.9rem}a{color:var(--sky)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../../guia/">← Guia Olhos na estrada</a> · <a href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a></p>
+<h1>Quantos metros você anda <span>sem ver a estrada?</span></h1>
+<p>Mexa nas barras. A conta é só velocidade × tempo, a mesma em qualquer moto.</p>
+
+<div class="card">
+  <label for="kmh">Velocidade</label>
+  <div class="row"><input id="kmh" type="range" min="20" max="140" step="5" value="80"><output id="kmhv">80 km/h</output></div>
+  <label for="olhar">Tempo olhando o celular ou o painel</label>
+  <div class="row"><input id="olhar" type="range" min="0.5" max="4" step="0.5" value="2"><output id="olharv">2 s</output></div>
+  <div class="big" id="cega">44 m</div>
+  <p id="cegatxt">sem ver a estrada.</p>
+</div>
+
+<div class="card">
+  <label for="reacao">Seu tempo de reação (de ver o perigo a começar a frear)</label>
+  <div class="row"><input id="reacao" type="range" min="0.5" max="2.5" step="0.1" value="1"><output id="reacaov">1 s</output></div>
+  <label for="ganho">Ganho de reação para comparar</label>
+  <div class="row"><input id="ganho" type="range" min="0" max="50" step="1" value="32"><output id="ganhov">32%</output></div>
+  <div class="big" id="economia">7 m</div>
+  <p id="econtxt">a menos até começar a frear.</p>
+  <p class="nota">O "até 32% mais rápido" é o que a empresa que fez o sistema afirma, não um teste independente. Use a barra para ver outros valores. O tempo de reação muda de pessoa para pessoa: o valor inicial é só um exemplo.</p>
+</div>
+</main>
+<script>
+function $(i){return document.getElementById(i)}
+function fmt(n){return n.toLocaleString('pt-BR',{maximumFractionDigits:1})}
+function conta(){
+  var v=+$('kmh').value, s=+$('olhar').value, r=+$('reacao').value, g=+$('ganho').value, ms=v/3.6;
+  $('kmhv').textContent=v+' km/h'; $('olharv').textContent=fmt(s)+' s'; $('reacaov').textContent=fmt(r)+' s'; $('ganhov').textContent=g+'%';
+  $('cega').textContent=fmt(ms*s)+' m'; $('cegatxt').textContent='sem ver a estrada, a '+fmt(ms)+' metros por segundo.';
+  var antes=ms*r, depois=ms*r*(1-g/100);
+  $('economia').textContent=fmt(antes-depois)+' m';
+  $('econtxt').textContent='a menos até começar a frear ('+fmt(antes)+' m → '+fmt(depois)+' m).';
+}
+['kmh','olhar','reacao','ganho'].forEach(function(i){$(i).addEventListener('input',conta)});conta();
+</script>
+</body>
+</html>

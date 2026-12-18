@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ojos en el camino — cuántos metros recorres sin mirar la carretera</title>
+<meta name="description" content="¿Miraste el GPS del celular a 80 km/h? Recorriste decenas de metros sin mirar la carretera. Calcula cuántos metros recorres en tu moto y revisa qué debe tener un casco con GPS en la visera.">
+<meta property="og:title" content="Ojos en el camino: cuántos metros recorres sin mirar la carretera y qué revisar en un casco con GPS en la visera">
+<meta property="og:description" content="Calcula cuántos metros recorres sin mirar la carretera y qué debes revisar antes de comprar un casco con pantalla. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/olhos-na-estrada/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/olhos-na-estrada/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/olhos-na-estrada/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/olhos-na-estrada/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.c-via{position:relative;height:200px;border-radius:12px;overflow:hidden;background:linear-gradient(#0b1220 0 45%,#1a1d26 45%)}
+.via-pista{position:absolute;left:50%;bottom:0;width:70%;height:55%;transform:translateX(-50%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);background:#2a2d36}
+.via-pista::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;transform:translateX(-50%);background:repeating-linear-gradient(#FACC15 0 14px,transparent 14px 28px)}
+.via-hud{position:absolute;inset:14px 14px auto;display:flex;justify-content:space-between;gap:8px;z-index:1}
+.via-hud span{font:700 .95rem Sora,sans-serif;color:#7dd3fc;border:1px solid #38bdf866;border-radius:8px;padding:4px 8px;background:#0c0c1099}
+.via-nota{position:absolute;left:12px;right:12px;bottom:8px;margin:0;padding:4px 8px;border-radius:8px;background:#0c0c10cc;font-size:.85rem;color:#e9e9ee;text-align:center;z-index:1}
+.c-voz,.c-grupo,.c-reacao{display:flex;flex-direction:column;gap:12px;padding:16px 4px}
+.voz-tel,.voz-fala,.voz-mao{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600}
+.voz-fala{align-self:flex-end;color:var(--amb);font:700 1.2rem Sora,sans-serif}
+.gr-cap{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.gr-fio{color:var(--amb);font-size:.9rem}
+.gr-bat{height:18px;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.gr-bar{display:block;height:100%;width:0;background:var(--amb);transition:width 1.4s}
+.gr-bar.on{width:100%}
+.gr-txt,.re-dif,.re-av{margin:0;font-size:.9rem}
+.re-lin{display:grid;grid-template-columns:7.5rem 1fr auto;gap:10px;align-items:center;font-size:.9rem}
+.re-bar{display:block;height:14px;border-radius:999px;background:var(--line)}
+.re-a{width:100%;background:var(--mut)}.re-b{width:68%;background:var(--amb)}
+.re-dif{color:var(--amb);font-weight:700}.re-av{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🏍️ Ojos en el camino</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">4 cambios</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Ojos en el camino</span> <span class="esp">el cálculo de los metros a ciegas y el casco con GPS en la visera</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Miras el GPS del celular.</span> <span class="l">Son 44 m a ciegas.</span> <span class="l">El GPS va en la visera.</span></span>
+</h1>
+<p class="lead">A 80 km/h, si miras el celular dos segundos, recorres 44 metros sin ver la carretera. Shoei y EyeLights lanzaron un casco que te muestra la flecha del GPS, la velocidad y las alertas de radar en la visera. Con esta guía puedes hacer el cálculo para tu moto y saber qué revisar antes de comprar.</p>
+</div>
+<figure class="f2"><img alt="Banner de Ojos en el camino: casco con la flecha del GPS proyectada en la visera" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="https://inematds.github.io/olhos-na-estrada/kit/calculadora/" target="_blank" rel="noopener">Calcular cuántos metros recorres (en portugués)</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. La calculadora se abre en el navegador sin instalar nada.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Lista de verificación en 7 secciones para cualquier casco con pantalla en la visera.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>La calculadora pasó 10 de 10 pruebas el 18 de diciembre de 2026.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Casco de moto con información proyectada en la visera, en una carretera de noche" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Quieres seguir el GPS en moto sin quitar la vista de la carretera.</strong> Este kit gratuito trae tres cosas:</p>
+<ul class="tres-j">
+<li>la calculadora: ingresas tu velocidad y cuánto tiempo miras el celular. La calculadora te muestra cuántos metros recorriste sin ver la carretera;</li>
+<li>qué cambia con un casco que proyecta el GPS en la visera y qué sigue siendo una promesa del fabricante;</li>
+<li>la lista de preguntas que conviene hacer antes de comprar cualquier casco con pantalla.</li>
+</ul>
+<p class="mut">Solo tienes que leer y usar la calculadora en el navegador. Si quieres, también puedes ejecutar el kit en tu computadora.</p>
+<h2 style="margin-top:44px">Qué es un casco con GPS en la visera</h2>
+<p class="sub">Es un casco con una pantalla diminuta en el interior de la visera. Se conecta al celular sin cables. Proyecta la flecha del próximo giro, la velocidad y el aviso de radar. Parecen flotar sobre la carretera, a unos tres metros frente a ti. El nombre técnico es HUD (sigla en inglés que significa «pantalla a la altura de los ojos»).</p>
+
+<p class="analogia"><b>Como en el día a día:</b> es la diferencia entre leer una señal en la calle y bajar la vista para leer un papel que tienes en el regazo. La señal está justo donde ya estás mirando. Para leer el papel, tienes que quitar la vista del camino.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Moto de reparto con un celular en el manubrio que muestra el mapa" class="quem-img" height="507" loading="lazy" src="../assets/quem-trabalho.jpg" width="760"/>
+<h3>Trabajas en moto con el GPS en el manubrio</h3>
+<p>Haces entregas, visitas a clientes o viajes por aplicación. Consultas el mapa en el celular varias veces por hora, mientras circulas entre el tráfico.</p>
+<p class="usa">Usa: la calculadora</p></article>
+<article class="pub"><img alt="Dos motos de viaje estacionadas en un mirador de montaña" class="quem-img" height="507" loading="lazy" src="../assets/quem-viagem.jpg" width="760"/>
+<h3>Viajas en moto con tus amigos</h3>
+<p>No conoces la carretera, el grupo necesita comunicarse y el celular suena en plena montaña. Quieres saber si la pantalla en la visera y la comunicación entre cascos te ayudan en esas situaciones.</p>
+<p class="usa">Usa: los 4 cambios y la lista de verificación</p></article>
+<article class="pub"><img alt="Casco moderno exhibido en el mostrador de una tienda" class="quem-img" height="507" loading="lazy" src="../assets/quem-compra.jpg" width="760"/>
+<h3>Estás pensando en cambiar de casco</h3>
+<p>Viste un casco con GPS en la visera y te llamó la atención, pero cuesta mucho. Antes de pagar, quieres saber qué es cierto y qué es pura publicidad.</p>
+<p class="usa">Usa: la lista de verificación y las preguntas importantes</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Banner con los temas de la guía: metros a ciegas, flecha en el visor, responder llamadas por voz, conversación en el grupo, el 32% y la lista de verificación" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Cómo usar Ojos en el camino en 3 pasos</h2>
+<p class="sub">Solo toma dos minutos y no tienes que instalar nada.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Indica tu velocidad y cuánto miras el celular</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Mueve las dos barras de la calculadora para indicar a qué velocidad sueles ir y cuántos segundos miras el celular cada vez.</p></div>
+<p class="porque"><span>Por qué</span> La cuenta siempre es la misma: velocidad por tiempo. Los valores dependen de lo que elijas.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>La calculadora muestra los metros a ciegas</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Convierte los km/h a metros por segundo y muestra cuántos metros recorre la moto mientras apartas la vista de la carretera. En la segunda parte, eliges cuánto antes podrías reaccionar. La calculadora compara las distancias que recorres antes de empezar a frenar en ambos casos.</p></div>
+<p class="porque"><span>Por qué</span> «Dos segundos» parece poco. «Cuarenta y cuatro metros», lo que miden unos diez autos en fila, ya suena a mucho.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Revisa la lista de verificación antes de comprar</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Si estás pensando en comprar un casco con pantalla, ten la lista de verificación a mano en la tienda o al revisar la página del producto. Marca las preguntas que ya tienen respuesta.</p></div>
+<p class="porque"><span>Por qué</span> Si compras sin preguntar, podrías descubrir después que el sistema se vende por separado o que la batería no dura todo el viaje.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 4 cambios</p>
+<h2>Qué cambia con un casco con GPS en el visor</h2>
+<p class="sub">El modelo que dio pie a este tema es el GT-Air 3 Smart de Shoei (Japón), con el sistema de EyeLights (Francia). Se presentó en la feria de motos de Milán. Cada animación muestra un cambio.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>El visor se vuelve pantalla</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c-via"><div class="via-hud"><span class="hud-v" data-at="1">80 km/h</span><span class="hud-s" data-at="2">↱ 300 m</span><span class="hud-r" data-at="3">◉ radar</span></div><div class="via-pista"></div><p class="via-nota" data-at="4">la información parece flotar a ~3 m frente a ti, sobre la carretera</p></div></div>
+<div class="jl-txt">
+<p class="num">Cambio 1</p>
+<h3>La vista sigue en la carretera</h3>
+<p class="bom">La flecha, la velocidad y el aviso de radar aparecen justo donde ya estás mirando.</p>
+<p>Una pequeña pantalla dentro del visor proyecta la información como si flotara a unos tres metros frente a ti. Así puedes verla sin bajar la vista al tablero ni al celular en el manubrio.</p>
+<p class="analogia">Como en el día a día: una señal en la calle queda frente a ti. Para leer un papel sobre las piernas, tienes que bajar la cabeza.</p>
+<ul class="chips"><li>flecha del próximo giro</li><li>velocidad</li><li>aviso de radar</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="3"><div class="ctl"><span>Llamadas sin soltar el manubrio</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c-voz"><div class="voz-tel" data-at="1">📞 Llamada entrante</div><div class="voz-fala" data-at="2">“Contestar.”</div><div class="voz-mao" data-at="3">✋ ✋ las dos manos en el manubrio</div></div></div>
+<div class="jl-txt">
+<p class="num">Cambio 2</p>
+<h3>Las manos siguen en el manubrio</h3>
+<p class="bom">Contestas las llamadas con la voz, sin presionar ningún botón.</p>
+<p>El casco se conecta al celular sin cables y responde a comandos de voz. Cuando suena el celular, dices «Contestar» y mantienes las dos manos en el manubrio.</p>
+<p class="analogia">Como en el día a día: funciona como el manos libres del auto, dentro del casco.</p>
+<ul class="chips"><li>comando de voz</li><li>conexión al celular sin cables</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Grupo y batería</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c-grupo"><div class="gr-cap"><span data-at="1">casco de marca A</span><span class="gr-fio" data-at="2">◀ conversación ▶</span><span data-at="1">casco de marca B</span></div><div class="gr-bat"><span class="gr-bar" data-at="3"></span></div><p class="gr-txt" data-at="4">10 horas de batería, según el fabricante</p></div></div>
+<div class="jl-txt">
+<p class="num">Cambio 3</p>
+<h3>El grupo puede hablar y la batería dura todo el día</h3>
+<p class="bom">Puedes hablar con tus amigos durante el viaje, aunque usen cascos de otra marca.</p>
+<p>El micrófono reduce el ruido del viento. Según el fabricante, la batería dura diez horas, lo que da para un día entero en la carretera. El sistema va dentro del casco y no sobresale ninguna pieza.</p>
+<p class="analogia">Como en el día a día: es como una llamada grupal que funciona con celulares de cualquier marca.</p>
+<ul class="chips"><li>conversación entre cascos de distintas marcas</li><li>10 h de batería (según el fabricante)</li><li>sin piezas por fuera</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Reacción a 80 km/h</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c-reacao"><div class="re-lin" data-at="1"><span>reacción de 1 s</span><span class="re-bar re-a"></span><b>22,2 m</b></div><div class="re-lin" data-at="2"><span>32% más rápido</span><span class="re-bar re-b"></span><b>15,1 m</b></div><p class="re-dif" data-at="3">7,1 m menos antes de empezar a frenar</p><p class="re-av" data-at="4">cifra del fabricante, sin prueba independiente</p></div></div>
+<div class="jl-txt">
+<p class="num">Cambio 4</p>
+<h3>Podrías reaccionar más rápido</h3>
+<p class="bom">EyeLights, la empresa que creó el sistema, dice que puedes reaccionar hasta un 32% más rápido ante un peligro.</p>
+<p>Si mantienes la vista en la carretera, puedes detectar antes el peligro. Por ejemplo, si tardas 1 segundo en reaccionar a 80 km/h, reaccionar un 32% más rápido supone recorrer unos 7 metros menos antes de empezar a frenar. La cifra viene de la propia empresa y falta una prueba independiente. Lee la pregunta 1 más abajo.</p>
+<p class="analogia">Como en el día a día: es como la cifra que ves en un empaque. Puede ser cierta, pero la midió quien vende el producto.</p>
+<ul class="chips"><li>hasta un 32% (según EyeLights)</li><li>ejemplo: 1 s a 80 km/h</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Celular en el manubrio</th><th>Casco con GPS en el visor</th></tr></thead>
+<tbody>
+<tr><th>Dónde aparece la flecha</th><td>en el manubrio, por debajo de la altura de los ojos</td><td>en el visor, como si estuviera a ~3 m frente a ti</td></tr>
+<tr><th>Para consultar la ruta</th><td>bajas la vista y dejas de mirar la carretera</td><td>mantienes la vista en la carretera</td></tr>
+<tr><th>Llamadas</th><td>necesitas un auricular o quitar una mano del manubrio</td><td>contestas con la voz</td></tr>
+<tr><th>Conversación en grupo</th><td>depende de otro dispositivo</td><td>intercomunicador compatible con otras marcas</td></tr>
+<tr><th>Costo</th><td>el celular que ya tienes</td><td>unos €1.199 por el conjunto, a la venta en el extranjero</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Tres preguntas antes de entusiasmarte</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Ese 32% está garantizado?</h3>
+<p class="sub">No. Es la cifra que da EyeLights, la empresa que creó el sistema. No encontramos ninguna prueba independiente que la confirme.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que tiene sentido</h3>
+<p>Si mantienes la vista en el camino, ves el peligro antes. Es física básica: a 80 km/h, por cada segundo que miras hacia abajo recorres más de 22 metros sin ver el camino.</p>
+<p class="medido">La calculadora hace la cuenta con la velocidad a la que vas.</p>
+</div>
+<div class="bloco">
+<h3>Lo que falta por saber</h3>
+<ul class="lista">
+<li><div><strong>Cómo se midió</strong><span>con cuántas personas, en qué situación y con qué se comparó.</span></div></li>
+<li><div><strong>Si se cumple en tus recorridos</strong><span>en el tráfico de la ciudad, con lluvia o de noche.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el consumo de combustible que anuncia el fabricante del auto lo mide la propia empresa. En tus recorridos puede ser distinto.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Cuánto cuesta y cuándo llega a Brasil?</h3>
+<p class="sub">El casco y el sistema cuestan en total unos 1.199 euros, casi el doble de lo que cuesta el mismo casco sin el sistema. Por ahora, se venden fuera de Brasil.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que ya sabemos</h3>
+<ul class="lista sim">
+<li><div><strong>El casco y el sistema se venden por separado</strong><span>suma los dos precios antes de comparar con otro casco.</span></div></li>
+<li><div><strong>Venta fuera de Brasil</strong><span>no encontramos información oficial sobre su llegada al país.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que suele pasar</h3>
+<p>La tecnología de seguridad suele ser cara al principio y luego baja de precio. Así pasó con las bolsas de aire de los autos. Este modelo aún no tiene fecha de llegada ni precio en reales.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el primer celular con cámara era caro y difícil de encontrar. Hoy cualquier modelo trae cámara.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿Una pantalla frente a los ojos no distrae?</h3>
+<p class="sub">Puede distraerte si muestra demasiadas cosas. Por eso, la lista de verificación incluye una pregunta sobre si puedes reducir la información en pantalla o apagarla.</p>
+<div class="duas">
+<div class="bloco">
+<h3>La idea del sistema</h3>
+<p>Mostrar solo lo necesario en el lugar adecuado: la flecha, la velocidad y el aviso de radar. La información parece estar a cierta distancia, a la altura del camino, lejos de tus ojos.</p>
+</div>
+<div class="bloco">
+<h3>La regla de oro</h3>
+<p>Con o sin pantalla, presta atención al camino, mantén una distancia segura y ve a una velocidad adecuada. El casco te ayuda a ver y tú sigues al mando.</p>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> el tablero del auto también es una pantalla. Ayuda cuando muestra lo esencial y distrae cuando se llena de información.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de usar el kit</p>
+<h2>Qué necesitas y qué no promete el kit</h2>
+<p class="sub"><strong>También funciona en tu celular.</strong> La calculadora se abre en el navegador del celular.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Qué necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Un navegador.</strong><span>Para usar la calculadora y la lista de verificación. No tienes que instalar ni pagar nada.</span></div></li>
+<li><div><strong>Python 3.8 o posterior, solo si quieres ejecutar el programa en tu computadora.</strong><span>Python es el lenguaje en el que está escrito el programa que hace el cálculo. El programa se probó en Linux con Python 3.12 el 18 de diciembre de 2026.</span></div></li>
+<li><div><strong>Claude Code o Codex para hacerlo más fácil.</strong><span>Son herramientas de IA que leen archivos y ejecutan programas en tu computadora. Siempre te piden permiso.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que el kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Decirte qué casco comprar.</strong><span>El kit te da las preguntas. La decisión es tuya.</span></div></li>
+<li><div><strong>Confirmar el 32%.</strong><span>La calculadora solo hace el cálculo con el número que elijas.</span></div></li>
+<li><div><strong>Calcular toda la distancia de frenado.</strong><span>La calculadora muestra cuánto avanzas hasta que empiezas a frenar. La distancia que recorres después, hasta que la moto se detiene, depende de las llantas, la superficie y los frenos.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Para empezar, pega esta instrucción en tu IA</h2>
+<ol class="tres">
+<li><p>Abre Claude Code o Codex en una carpeta tuya.</p></li>
+<li><p>Pega la instrucción. La IA lee el kit y te explica con palabras simples qué hace.</p></li>
+<li><p>Di que sí. La IA te pregunta a qué velocidad vas y cuánto tiempo miras el celular. Hace el cálculo y, si quieres, repasa contigo la lista de verificación.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Basta con copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/olhos-na-estrada (el README, kit/olhos_na_estrada.py y kit/checklist-antes-de-comprar.md). Explícame con palabras simples qué hace. No instales ni cambies nada hasta que te diga que sí. Cuando te dé permiso, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Luego pregúntame a qué velocidad suelo ir en moto y cuántos segundos miro el celular cada vez. Haz el cálculo y dime cuántos metros recorro sin mirar la carretera. Si estoy pensando en comprar un casco con pantalla en la visera, repasa conmigo la lista de verificación punto por punto y dime qué me falta preguntarle al vendedor. Recuerda que el "hasta 32% más rápido" es una afirmación del fabricante y carece de respaldo de una prueba independiente.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres usarlo sin instalar nada?</h3><p class="mut">Abre la <a href="https://inematds.github.io/olhos-na-estrada/kit/calculadora/" target="_blank" rel="noopener">calculadora en el navegador</a> (en portugués) y lee la <a href="https://github.com/inematds/olhos-na-estrada/blob/main/kit/checklist-antes-de-comprar.md" target="_blank" rel="noopener">lista de verificación</a> (en portugués).</p></div>
+<div class="bloco"><h3>¿Dónde lo descargo?</h3><p class="mut">El kit trae una página y un archivo para hacer el cálculo. No necesita instalador. Encuéntralo en <a href="https://github.com/inematds/olhos-na-estrada" target="_blank" rel="noopener">github.com/inematds/olhos-na-estrada</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/olhos-na-estrada/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armar el kit desde cero, consulta la <a href="https://github.com/inematds/olhos-na-estrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>El cálculo y las cifras del lanzamiento</h2>
+<div class="numeros">
+<div class="numero"><b>22,2 m/s</b><span>es la velocidad de una moto a 80 km/h: 80 × 1.000 ÷ 3.600. Si miras el celular durante dos segundos, recorres 44,4 metros.</span></div>
+<div class="numero"><b>10 de 10</b><span>pruebas automáticas de la calculadora se superaron el 18 de diciembre de 2026. Cubren la conversión de km/h, los metros recorridos a ciegas, la mejora del 32%, la mejora nula, los valores no válidos y los resultados de la línea de comandos.</span></div>
+<div class="numero"><b>€1.199</b><span>es el precio anunciado por el casco y el sistema. Se venden por separado.</span></div>
+<div class="numero"><b>hasta 32%</b><span>más rápido puedes reaccionar, según EyeLights. La cifra es de la empresa y no se ha verificado con una prueba independiente.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fuentes: Shoei y EyeLights publicaron los datos en el lanzamiento del GT-Air 3 Smart. El cálculo y las pruebas están en la carpeta kit del repositorio.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Abre la calculadora en el navegador y arrastra las barras. Usar el kit en tu computadora es opcional.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>El kit es gratis y abierto. Si lo ejecutas con ayuda de la IA, se usa tu suscripción a Claude o Codex.</p></details>
+<details><summary>¿El cálculo también sirve para un auto?</summary><p>Sí. Los metros por segundo son los mismos en cualquier vehículo. A 80 km/h, tanto en auto como en moto, recorres más de 22 metros en un segundo si miras el celular.</p></details>
+<details><summary>¿Qué tiempo de reacción pongo?</summary><p>Varía de una persona a otra y depende del cansancio, la edad y la atención. La calculadora empieza con 1 segundo como ejemplo. Prueba valores más altos y más bajos para ver la diferencia.</p></details>
+<details><summary>¿El casco con pantalla se vende en Brasil?</summary><p>Hasta ahora no encontramos información oficial sobre su llegada a Brasil. Se vende en el extranjero.</p></details>
+<details><summary>¿La guía recomienda este casco?</summary><p>No. La guía explica qué cambia con este casco y qué sigue siendo una promesa. La lista de verificación sirve para cualquier marca.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Pagarías el doble por un casco que te muestra el GPS frente a los ojos?</h2>
+<p>La guía y el kit Ojos en el camino son gratis en inema.club, directo en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/olhos-na-estrada/blob/main/kit/checklist-antes-de-comprar.md" target="_blank" rel="noopener">Lista de verificación</a><a href="https://github.com/inematds/olhos-na-estrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir desde cero (manual práctico)</a><a href="https://github.com/inematds/olhos-na-estrada" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Ojos en el camino · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/olhos-na-estrada" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='olhos-na-estrada-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
