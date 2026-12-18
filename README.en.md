@@ -70,7 +70,7 @@ python3 olhos_na_estrada.py --tabela                     # 40 to 120 km/h, glanc
 | # | Step | Command | Who does it |
 |---|---|---|---|
 | 1 | The video about the helmet with GPS in the visor is published on the channel | explicavideo watcher | ⚙️ script |
-| 2 | Check for a project on the same topic and decide to create a new one based on the video | `projeto "<assunto>"` | 🤖 `claude -p` |
+| 2 | Check for a project on the same topic and decide to create a new one based on the video | `projeto "<topic>"` | 🤖 `claude -p` |
 | 3 | Build the kit with the calculation, tests, calculator, and checklist | `cd kit && python3 -m unittest -v` | 🤖 `claude -p` |
 | 4 | Build the PT/EN/ES guide using the INEMA standard | `novo-guia.py olhos-na-estrada --monta` / `--idiomas` | 🤖 `claude -p` |
 | 5 | Check the guide against the standard and have it independently reviewed | `pronto-para-revisar.py olhos-na-estrada` | ⚙️ script + 🤖 reviewer |
