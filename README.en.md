@@ -34,6 +34,22 @@ Read the repository at https://github.com/inematds/olhos-na-estrada, including t
 - The helmet and display system are sold separately and cost about €1,199 together. They are sold outside Brazil, and a Brazilian launch has yet to be officially announced.
 - EyeLights claims reaction times are “up to 32% faster.” The claim lacks independent test results. Wearing the helmet cannot guarantee that you will avoid a crash.
 
+## What’s in the kit
+
+This kit helps you find out how far you travel without looking at the road when you check GPS directions on your phone, and know what to ask before buying a helmet with a display. Here’s what you get:
+
+**The main pieces**
+
+- **[Blind distance calculator](kit/calculadora/index.html)**: shows how far your motorcycle travels while you look at your phone, based on the speed and time you set with the sliders.
+- **[Reaction time comparison](kit/calculadora/index.html)**: compares, on the same page, how far you'd travel before braking with and without the reaction improvement you choose.
+- **[Checklist before you buy (in Portuguese)](kit/checklist-antes-de-comprar.md)**: includes 7 sets of questions about safety certification, display, battery, warranty, and the manufacturer's numbers, without recommending any brand.
+- **[Program for your computer](kit/olhos_na_estrada.py)**: runs the same math on your computer, with Python, and shows a table from 40 to 120 km/h with glances of 1 to 3 seconds.
+
+**What else is included**
+
+- **[Playbook to build your own (in Portuguese)](PLAYBOOK.md)**: teaches you how to build the same kit from scratch, with the folders, the formulas, and a ready-made prompt for your AI to create the program.
+- **[Math tests](kit/test_olhos_na_estrada.py)**: checks with 10 tests whether the computer program gets the math right and rejects invalid values.
+
 ---
 
 ## Technical installation

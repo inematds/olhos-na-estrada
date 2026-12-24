@@ -34,6 +34,22 @@ Lee el repositorio https://github.com/inematds/olhos-na-estrada (el README, kit/
 - El casco y el sistema se venden por separado. El conjunto cuesta alrededor de €1.199. Se vende fuera de Brasil y aún no hay un anuncio oficial sobre su llegada al país.
 - La afirmación de EyeLights sobre una reacción «hasta 32% más rápida» carece de verificación mediante pruebas independientes. El casco no garantiza que se evite un accidente.
 
+## Qué incluye el kit
+
+Este kit te ayuda a descubrir cuántos metros recorres sin ver la carretera al mirar el GPS en el celular y a saber qué preguntar antes de comprar un casco con pantalla. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Calculadora de metros a ciegas](kit/calculadora/index.html)**: muestra cuántos metros recorre la moto mientras miras el celular, según la velocidad y el tiempo que indiques en las barras.
+- **[Comparación del tiempo de reacción](kit/calculadora/index.html)**: compara, en la misma página, los metros que recorres antes de empezar a frenar con y sin la ventaja de reacción que elijas.
+- **[Lista de verificación antes de comprar (en portugués)](kit/checklist-antes-de-comprar.md)**: trae 7 bloques de preguntas sobre sello de seguridad, pantalla, batería, garantía y cifras del fabricante, sin recomendar ninguna marca.
+- **[Programa para la computadora](kit/olhos_na_estrada.py)**: hace las mismas cuentas en la computadora, con Python, y muestra una tabla de 40 a 120 km/h con miradas de 1 a 3 segundos.
+
+**Qué más incluye**
+
+- **[Playbook para armar el tuyo (en portugués)](PLAYBOOK.md)**: enseña a armar el mismo kit desde cero, con las carpetas, las fórmulas y una instrucción lista para que tu IA cree el programa.
+- **[Pruebas de la cuenta](kit/test_olhos_na_estrada.py)**: verifica con 10 pruebas si el programa de la computadora acierta las cuentas y rechaza valores inválidos.
+
 ---
 
 ## Instalación técnica

@@ -34,6 +34,22 @@ Leia o repositório https://github.com/inematds/olhos-na-estrada (o README, o ki
 - Capacete e sistema são vendidos separados; o conjunto sai por cerca de €1.199. Venda fora do Brasil; não há nada oficial sobre a chegada aqui.
 - O "até 32% mais rápido" na reação é afirmação da EyeLights, não teste independente. O capacete não garante que um acidente não aconteça.
 
+## O que vem no kit
+
+Este kit serve para você descobrir quantos metros anda sem ver a estrada ao olhar o GPS no celular e saber o que perguntar antes de comprar um capacete com tela. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Calculadora de metros sem ver](kit/calculadora/index.html)**: mostra quantos metros a moto anda enquanto você olha o celular, conforme a velocidade e o tempo que você põe nas barras.
+- **[Comparação do tempo de reação](kit/calculadora/index.html)**: compara, na mesma página, os metros até começar a frear com e sem o ganho de reação que você escolher.
+- **[Checklist antes de comprar](kit/checklist-antes-de-comprar.md)**: traz 7 blocos de perguntas sobre selo de segurança, tela, bateria, garantia e números do fabricante, sem indicar marca.
+- **[Programa para o computador](kit/olhos_na_estrada.py)**: faz as mesmas contas no computador, com Python, e mostra uma tabela de 40 a 120 km/h com olhares de 1 a 3 segundos.
+
+**O que vem junto**
+
+- **[Playbook para montar o seu](PLAYBOOK.md)**: ensina a montar o mesmo kit do zero, com as pastas, as fórmulas e um pedido pronto para a sua IA criar o programa.
+- **[Testes da conta](kit/test_olhos_na_estrada.py)**: confere com 10 testes se o programa do computador acerta as contas e recusa valores inválidos.
+
 ---
 
 ## Instalação técnica
