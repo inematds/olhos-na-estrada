@@ -34,6 +34,13 @@ Read the repository at https://github.com/inematds/olhos-na-estrada, including t
 - The helmet and display system are sold separately and cost about €1,199 together. They are sold outside Brazil, and a Brazilian launch has yet to be officially announced.
 - EyeLights claims reaction times are “up to 32% faster.” The claim lacks independent test results. Wearing the helmet cannot guarantee that you will avoid a crash.
 
+## How much it costs
+
+The guide, the calculator, and the checklist are free and open in your browser, with no usage fees. You only need access to Claude Code or Codex if you want the AI to walk you through everything: check the price on the official website. The helmet is a separate purchase, and you don't need it to use the kit.
+
+- **🧠 AI:** Optional: Claude Code or Codex reads the kit, explains it, runs the calculation, and goes through the checklist with you. This counts against your plan's usage limit.
+- **⚙️ Software, no AI:** The calculator runs in your browser. The Python program and the 10 tests run on your computer. When you use them yourself, they don't use any AI.
+
 ## What’s in the kit
 
 This kit helps you find out how far you travel without looking at the road when you check GPS directions on your phone, and know what to ask before buying a helmet with a display. Here’s what you get:

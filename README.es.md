@@ -34,6 +34,13 @@ Lee el repositorio https://github.com/inematds/olhos-na-estrada (el README, kit/
 - El casco y el sistema se venden por separado. El conjunto cuesta alrededor de €1.199. Se vende fuera de Brasil y aún no hay un anuncio oficial sobre su llegada al país.
 - La afirmación de EyeLights sobre una reacción «hasta 32% más rápida» carece de verificación mediante pruebas independientes. El casco no garantiza que se evite un accidente.
 
+## Cuánto cuesta
+
+La guía, la calculadora y la lista de verificación son gratis y se abren en el navegador, sin cobro por uso. Solo si quieres que la IA lo haga todo por ti necesitas acceso a Claude Code o a Codex: consulta el precio en el sitio oficial. El casco se compra aparte y no hace falta para usar el kit.
+
+- **🧠 IA:** Opcional: Claude Code o Codex lee el kit, lo explica, ejecuta el cálculo y repasa la lista de verificación contigo. Esto consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** La calculadora funciona en el navegador. El programa en Python y las 10 pruebas se ejecutan en tu computadora. Si los usas tú directamente, no consumen IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a descubrir cuántos metros recorres sin ver la carretera al mirar el GPS en el celular y a saber qué preguntar antes de comprar un casco con pantalla. Para eso, recibes lo siguiente:

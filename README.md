@@ -34,6 +34,13 @@ Leia o repositório https://github.com/inematds/olhos-na-estrada (o README, o ki
 - Capacete e sistema são vendidos separados; o conjunto sai por cerca de €1.199. Venda fora do Brasil; não há nada oficial sobre a chegada aqui.
 - O "até 32% mais rápido" na reação é afirmação da EyeLights, não teste independente. O capacete não garante que um acidente não aconteça.
 
+## Quanto custa
+
+O guia, a calculadora e o checklist são grátis e abrem no navegador, sem cobrança por uso. Só se quiser que a IA conduza tudo você precisa de acesso ao Claude Code ou ao Codex: confira o preço no site oficial. O capacete é compra à parte e não é preciso para usar o kit.
+
+- **🧠 IA:** Opcional: o Claude Code ou o Codex lê o kit, explica, roda a conta e passa o checklist com você. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** A calculadora roda no navegador. O programa em Python e os 10 testes rodam no seu computador. Usados direto por você, não gastam IA.
+
 ## O que vem no kit
 
 Este kit serve para você descobrir quantos metros anda sem ver a estrada ao olhar o GPS no celular e saber o que perguntar antes de comprar um capacete com tela. Para isso, você recebe:
